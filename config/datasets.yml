@@ -1,0 +1,22 @@
+air_quality:
+  source: "opendata_madrid"
+  filename: "air_quality.csv"
+  description: "Air quality measurements by station and datetime"
+  expected_columns:
+    - station_id
+    - station_name
+    - pollutant
+    - value
+    - unit
+    - datetime
+
+traffic:
+  source: "opendata_madrid"
+  filename: "traffic.csv"
+  description: "Traffic intensity and occupancy by location and datetime"
+  expected_columns:
+    - location_id
+    - location_name
+    - intensity
+    - occupancy
+    - datetime

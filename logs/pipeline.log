@@ -1,0 +1,8 @@
+2026-03-02 11:10:30,816 | INFO | INGESTION | Created raw dataset placeholder: air_quality.csv
+2026-03-02 11:10:30,817 | INFO | INGESTION | Created raw dataset placeholder: traffic.csv
+2026-03-02 11:11:35,481 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-02 11:11:35,481 | INFO | INGESTION | Raw dataset already exists: traffic.csv
+2026-03-02 11:13:07,051 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-02 11:13:07,052 | INFO | INGESTION | Raw dataset already exists: traffic.csv
+2026-03-02 11:13:07,052 | WARNING | VALIDATION | air_quality.csv is empty. Skipping validation.
+2026-03-02 11:13:07,052 | WARNING | VALIDATION | traffic.csv is empty. Skipping validation.
