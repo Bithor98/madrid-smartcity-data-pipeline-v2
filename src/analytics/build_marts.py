@@ -1,85 +1,117 @@
 import pandas as pd
-
 from src.utils.paths import PROCESSED_DIR, ANALYTICS_DIR
 from src.utils.logger import get_logger
 
 logger = get_logger("ANALYTICS")
 
-def build_datetime_dim(df: pd.DataFrame) -> pd.DataFrame:
-    dt = pd.to_datetime(df["datetime"], errors="coerce")
-    out = pd.DataFrame({"datetime": dt}).dropna()
-
-    out["date"] = out["datetime"].dt.date.astype(str)
-    out["year"] = out["datetime"].dt.year
-    out["month"] = out["datetime"].dt.month
-    out["day"] = out["datetime"].dt.day
-    out["hour"] = out["datetime"].dt.hour
-    out["day_of_week"] = out["datetime"].dt.dayofweek
-    out["week"] = out["datetime"].dt.isocalendar().week.astype(int)
-
-    out = (
-        out.drop_duplicates(subset=["datetime"])
-           .sort_values("datetime")
-           .reset_index(drop=True)
-    )
-
-    logger.info(f"Unique datetimes in fact: {df['datetime'].nunique()}")
-
+def build_date_dim(dates: pd.Series) -> pd.DataFrame:
+    d = pd.to_datetime(dates, errors="coerce").dropna()
+    out = pd.DataFrame({"date": d.dt.date.astype(str)}).drop_duplicates()
+    out["year"] = pd.to_datetime(out["date"]).dt.year
+    out["month"] = pd.to_datetime(out["date"]).dt.month
+    out["day"] = pd.to_datetime(out["date"]).dt.day
+    out["day_of_week"] = pd.to_datetime(out["date"]).dt.dayofweek
+    out["week"] = pd.to_datetime(out["date"]).dt.isocalendar().week.astype(int)
+    out = out.sort_values("date").reset_index(drop=True)
     return out
+
+def write_outputs(prefix: str, fact: pd.DataFrame, dim_date=None, dim_datetime=None, dim_station=None, dim_pollutant=None):
+    # Parquet
+    fact.to_parquet(ANALYTICS_DIR / f"{prefix}_fact.parquet", index=False)
+    fact.to_csv(ANALYTICS_DIR / f"{prefix}_fact.csv", index=False)
+
+    if dim_date is not None:
+        dim_date.to_parquet(ANALYTICS_DIR / f"{prefix}_dim_date.parquet", index=False)
+        dim_date.to_csv(ANALYTICS_DIR / f"{prefix}_dim_date.csv", index=False)
+
+    if dim_datetime is not None:
+        dim_datetime.to_parquet(ANALYTICS_DIR / f"{prefix}_dim_datetime.parquet", index=False)
+        dim_datetime.to_csv(ANALYTICS_DIR / f"{prefix}_dim_datetime.csv", index=False)
+
+    if dim_station is not None:
+        dim_station.to_parquet(ANALYTICS_DIR / f"{prefix}_dim_station.parquet", index=False)
+        dim_station.to_csv(ANALYTICS_DIR / f"{prefix}_dim_station.csv", index=False)
+
+    if dim_pollutant is not None:
+        dim_pollutant.to_parquet(ANALYTICS_DIR / f"{prefix}_dim_pollutant.parquet", index=False)
+        dim_pollutant.to_csv(ANALYTICS_DIR / f"{prefix}_dim_pollutant.csv", index=False)
+
 
 def run_build_marts():
     ANALYTICS_DIR.mkdir(exist_ok=True)
 
-    src_path = PROCESSED_DIR / "air_quality.parquet"
-    if not src_path.exists():
-        logger.error("Processed file not found: air_quality.parquet")
-        return
+    # ---------- DAILY ----------
+    daily_path = PROCESSED_DIR / "air_quality_daily.parquet"
+    if daily_path.exists():
+        df = pd.read_parquet(daily_path)
 
-    df = pd.read_parquet(src_path)
+        # dims
+        dim_date = build_date_dim(df["date"])
 
-    # Normaliza columnas si quedaron del parse
-    df["station_id"] = df["station_id"].astype(str)
-    df["magnitud"] = df["magnitud"].astype(str)
+        dim_station = df[["station_id"]].drop_duplicates().sort_values("station_id").reset_index(drop=True)
+        dim_pollutant = (
+            df[["pollutant_code"]]
+            .drop_duplicates()
+            .sort_values("pollutant_code")
+            .reset_index(drop=True)
+        )
 
-    # Dimensiones
-    dim_datetime = build_datetime_dim(df)
+        fact_daily = df.copy()
+        fact_daily["value"] = pd.to_numeric(fact_daily["value"], errors="coerce")
+        fact_daily["is_valid"] = fact_daily["is_valid"].astype(bool)
 
-    dim_station = (
-        df[["station_id"]]
-        .drop_duplicates()
-        .sort_values("station_id")
-        .reset_index(drop=True)
-    )
+        logger.info(f"DAILY rows: {len(fact_daily)} | unique dates: {fact_daily['date'].nunique()}")
 
-    dim_pollutant = (
-        df[["magnitud"]]
-        .drop_duplicates()
-        .sort_values("magnitud")
-        .reset_index(drop=True)
-        .rename(columns={"magnitud": "pollutant_code"})
-    )
+        write_outputs(
+            prefix="daily_air_quality",
+            fact=fact_daily,
+            dim_date=dim_date,
+            dim_station=dim_station,
+            dim_pollutant=dim_pollutant,
+        )
+    else:
+        logger.warning("Daily processed file not found, skipping daily marts")
 
-    # Fact
-    fact = df.rename(columns={"magnitud": "pollutant_code"}).copy()
+    # ---------- HOURLY ----------
+    hourly_path = PROCESSED_DIR / "air_quality_hourly.parquet"
+    if hourly_path.exists():
+        dfh = pd.read_parquet(hourly_path)
 
-    # Tipado/limpieza mínima
-    fact["value"] = pd.to_numeric(fact["value"], errors="coerce")
-    fact["is_valid"] = fact["is_valid"].astype(bool)
+        # Normaliza nombre de contaminante en hourly
+        if "pollutant_code" not in dfh.columns and "magnitud" in dfh.columns:
+            dfh = dfh.rename(columns={"magnitud": "pollutant_code"})
+            dfh.columns = [c.strip() for c in dfh.columns]
+            logger.info(f"Hourly columns: {dfh.columns.tolist()}")
 
-    # Guardar Parquet
-    dim_datetime.to_parquet(ANALYTICS_DIR / "dim_datetime.parquet", index=False)
-    dim_station.to_parquet(ANALYTICS_DIR / "dim_station.parquet", index=False)
-    dim_pollutant.to_parquet(ANALYTICS_DIR / "dim_pollutant.parquet", index=False)
-    fact.to_parquet(ANALYTICS_DIR / "fact_air_quality_hourly.parquet", index=False)
+        # dim datetime (timestamp)
+        dt = pd.to_datetime(dfh["datetime"], errors="coerce")
+        dim_datetime = pd.DataFrame({"datetime": dt}).dropna().drop_duplicates().sort_values("datetime").reset_index(drop=True)
+        dim_datetime["date"] = dim_datetime["datetime"].dt.date.astype(str)
+        dim_datetime["hour"] = dim_datetime["datetime"].dt.hour
 
-    # Guardar CSV para Power BI
-    dim_datetime.to_csv(ANALYTICS_DIR / "dim_datetime.csv", index=False)
-    dim_station.to_csv(ANALYTICS_DIR / "dim_station.csv", index=False)
-    dim_pollutant.to_csv(ANALYTICS_DIR / "dim_pollutant.csv", index=False)
-    fact.to_csv(ANALYTICS_DIR / "fact_air_quality_hourly.csv", index=False)
+        dim_station_h = dfh[["station_id"]].drop_duplicates().sort_values("station_id").reset_index(drop=True)
+        dim_pollutant_h = (
+            dfh[["pollutant_code"]]
+            .drop_duplicates()
+            .sort_values("pollutant_code")
+            .reset_index(drop=True)
+        )
 
-    logger.info("Analytics marts generated in data/analytics/")
-    logger.info(f"Rows - fact: {len(fact)}, dim_datetime: {len(dim_datetime)}")
+        fact_hourly = dfh.copy()
+        fact_hourly["value"] = pd.to_numeric(fact_hourly["value"], errors="coerce")
+        fact_hourly["is_valid"] = fact_hourly["is_valid"].astype(bool)
+
+        logger.info(f"HOURLY rows: {len(fact_hourly)} | unique datetimes: {fact_hourly['datetime'].nunique()}")
+
+        write_outputs(
+            prefix="hourly_air_quality",
+            fact=fact_hourly,
+            dim_datetime=dim_datetime,
+            dim_station=dim_station_h,
+            dim_pollutant=dim_pollutant_h,
+        )
+    else:
+        logger.warning("Hourly processed file not found, skipping hourly marts")
 
 
 if __name__ == "__main__":

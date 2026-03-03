@@ -44,3 +44,65 @@
 2026-03-02 14:20:49,457 | INFO | ANALYTICS | Unique datetimes in fact: 24
 2026-03-02 14:20:49,472 | INFO | ANALYTICS | Analytics marts generated in data/analytics/
 2026-03-02 14:20:49,472 | INFO | ANALYTICS | Rows - fact: 3024, dim_datetime: 24
+2026-03-03 14:13:08,567 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-03 14:13:08,568 | INFO | INGESTION | Raw dataset already exists: traffic.csv
+2026-03-03 14:13:08,583 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-03 14:13:08,590 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-03 14:13:08,590 | WARNING | VALIDATION | traffic.csv is empty. Skipping validation.
+2026-03-03 14:13:08,624 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-03 14:13:08,894 | INFO | TRANSFORMATION | Processed dataset saved to E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality.parquet
+2026-03-03 14:13:09,160 | INFO | ANALYTICS | Unique datetimes in fact: 24
+2026-03-03 14:13:09,175 | INFO | ANALYTICS | Analytics marts generated in data/analytics/
+2026-03-03 14:13:09,175 | INFO | ANALYTICS | Rows - fact: 3024, dim_datetime: 24
+2026-03-03 14:18:51,890 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-03 14:18:51,890 | INFO | INGESTION | Created raw dataset placeholder: 201410-62-calidad-aire-diario-csv
+2026-03-03 14:18:51,900 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-03 14:18:51,902 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-03 14:18:51,902 | WARNING | VALIDATION | traffic.csv is empty. Skipping validation.
+2026-03-03 14:18:51,923 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-03 14:24:29,635 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-03 14:24:29,636 | INFO | INGESTION | Raw dataset already exists: 201410-62-calidad-aire-diario-csv
+2026-03-03 14:24:29,646 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-03 14:24:29,648 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-03 14:24:29,648 | WARNING | VALIDATION | traffic.csv is empty. Skipping validation.
+2026-03-03 14:24:29,653 | INFO | TRANSFORMATION | Detected daily dataset: 201410-62-calidad-aire-diario-csv.csv
+2026-03-03 14:24:29,669 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-03 14:24:29,795 | INFO | TRANSFORMATION | Generated 24868 daily rows
+2026-03-03 14:24:29,815 | INFO | TRANSFORMATION | Saved daily processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_daily.parquet
+2026-03-03 14:24:29,818 | INFO | TRANSFORMATION | Detected hourly dataset: air_quality.csv
+2026-03-03 14:24:29,851 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-03 14:24:29,854 | INFO | TRANSFORMATION | Saved hourly processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_hourly.parquet
+2026-03-03 14:24:29,854 | WARNING | TRANSFORMATION | Skipping traffic.csv: cannot read (Could not determine delimiter)
+2026-03-03 14:24:29,881 | INFO | ANALYTICS | Unique datetimes in fact: 24
+2026-03-03 14:24:29,896 | INFO | ANALYTICS | Analytics marts generated in data/analytics/
+2026-03-03 14:24:29,897 | INFO | ANALYTICS | Rows - fact: 3024, dim_datetime: 24
+2026-03-03 14:26:11,621 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-03 14:26:11,622 | INFO | INGESTION | Raw dataset already exists: 201410-62-calidad-aire-diario-csv
+2026-03-03 14:26:11,630 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-03 14:26:11,631 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-03 14:26:11,631 | WARNING | VALIDATION | traffic.csv is empty. Skipping validation.
+2026-03-03 14:26:11,636 | INFO | TRANSFORMATION | Detected daily dataset: 201410-62-calidad-aire-diario-csv.csv
+2026-03-03 14:26:11,651 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-03 14:26:11,774 | INFO | TRANSFORMATION | Generated 24868 daily rows
+2026-03-03 14:26:11,790 | INFO | TRANSFORMATION | Saved daily processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_daily.parquet
+2026-03-03 14:26:11,793 | INFO | TRANSFORMATION | Detected hourly dataset: air_quality.csv
+2026-03-03 14:26:11,820 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-03 14:26:11,823 | INFO | TRANSFORMATION | Saved hourly processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_hourly.parquet
+2026-03-03 14:26:11,823 | WARNING | TRANSFORMATION | Skipping traffic.csv: cannot read (Could not determine delimiter)
+2026-03-03 14:26:11,873 | INFO | ANALYTICS | DAILY rows: 24868 | unique dates: 365
+2026-03-03 14:28:18,954 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-03 14:28:18,954 | INFO | INGESTION | Raw dataset already exists: 201410-62-calidad-aire-diario-csv
+2026-03-03 14:28:18,962 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-03 14:28:18,964 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-03 14:28:18,964 | WARNING | VALIDATION | traffic.csv is empty. Skipping validation.
+2026-03-03 14:28:18,968 | INFO | TRANSFORMATION | Detected daily dataset: 201410-62-calidad-aire-diario-csv.csv
+2026-03-03 14:28:18,983 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-03 14:28:19,115 | INFO | TRANSFORMATION | Generated 24868 daily rows
+2026-03-03 14:28:19,133 | INFO | TRANSFORMATION | Saved daily processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_daily.parquet
+2026-03-03 14:28:19,136 | INFO | TRANSFORMATION | Detected hourly dataset: air_quality.csv
+2026-03-03 14:28:19,163 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-03 14:28:19,166 | INFO | TRANSFORMATION | Saved hourly processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_hourly.parquet
+2026-03-03 14:28:19,166 | WARNING | TRANSFORMATION | Skipping traffic.csv: cannot read (Could not determine delimiter)
+2026-03-03 14:28:19,217 | INFO | ANALYTICS | DAILY rows: 24868 | unique dates: 365
+2026-03-03 14:28:19,257 | INFO | ANALYTICS | Hourly columns: ['station_id', 'pollutant_code', 'datetime', 'value', 'is_valid']
+2026-03-03 14:28:19,262 | INFO | ANALYTICS | HOURLY rows: 3024 | unique datetimes: 24

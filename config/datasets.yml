@@ -1,16 +1,11 @@
-air_quality:
+air_quality_hourly:
   source: "opendata_madrid"
   filename: "air_quality.csv"
   format: "csv"
-  description: "Hourly air quality measurements by station"
-  
-traffic:
+  description: "Hourly air quality (H01..H24, V01..V24)"
+
+air_quality_daily:
   source: "opendata_madrid"
-  filename: "traffic.csv"
-  description: "Traffic intensity and occupancy by location and datetime"
-  expected_columns:
-    - location_id
-    - location_name
-    - intensity
-    - occupancy
-    - datetime
+  filename: "201410-62-calidad-aire-diario-csv"  
+  format: "csv"
+  description: "Daily air quality since 2001"
