@@ -116,3 +116,43 @@ def run_build_marts():
 
 if __name__ == "__main__":
     run_build_marts()
+
+traffic_path = PROCESSED_DIR / "traffic.parquet"
+
+if traffic_path.exists():
+    dft = pd.read_parquet(traffic_path)
+
+    # dimensión localización
+    dim_location = (
+        dft[["location_id", "description", "x", "y", "subarea"]]
+        .drop_duplicates()
+        .reset_index(drop=True)
+    )
+
+    # fact tráfico
+    fact_traffic = dft[
+        [
+            "datetime",
+            "location_id",
+            "intensity",
+            "occupancy",
+            "load",
+            "service_level",
+        ]
+    ].copy()
+
+    fact_traffic["datetime"] = pd.to_datetime(
+        fact_traffic["datetime"], errors="coerce"
+    )
+
+    dim_location.to_parquet(
+        ANALYTICS_DIR / "traffic_dim_location.parquet", index=False
+    )
+
+    fact_traffic.to_parquet(
+        ANALYTICS_DIR / "traffic_fact.parquet", index=False
+    )
+
+    logger.info(
+        f"TRAFFIC rows: {len(fact_traffic)} | locations: {dim_location['location_id'].nunique()}"
+    )
