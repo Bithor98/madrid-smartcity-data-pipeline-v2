@@ -313,3 +313,72 @@
 2026-03-04 12:22:28,953 | INFO | CROSS | AQ columns: ['station_id', 'magnitud', 'datetime', 'value', 'is_valid']
 2026-03-04 12:22:28,953 | INFO | CROSS | TR columns: ['datetime', 'location_id', 'description', 'access_id', 'intensity', 'occupancy', 'load', 'service_level', 'intensity_saturated', 'error', 'subarea', 'x', 'y', 'hour']
 2026-03-04 12:22:28,975 | INFO | CROSS | Cross dataset saved: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\analytics\cross_air_vs_traffic_hourly.parquet | rows: 264
+2026-03-04 13:31:27,578 | INFO | TRAFFIC_COLLECTOR | Fetching traffic XML...
+2026-03-04 13:32:55,428 | INFO | TRAFFIC_COLLECTOR | Fetching traffic XML...
+2026-03-04 13:36:44,992 | INFO | TRAFFIC_COLLECTOR | Fetching traffic XML...
+2026-03-04 13:36:46,334 | INFO | TRAFFIC_COLLECTOR | Saved snapshot: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\raw\traffic_snapshots\traffic_20260304_133646.xml
+2026-03-04 13:36:46,589 | INFO | TRAFFIC_COLLECTOR | Parsed rows: 6077 | dt: 2026-03-04 13:30:04
+2026-03-04 13:36:46,632 | INFO | TRAFFIC_COLLECTOR | History saved: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\traffic_history.parquet | rows: 9718
+2026-03-04 13:37:50,996 | INFO | ANALYTICS | TRAFFIC rows: 6077 | locations: 4859
+2026-03-04 13:37:51,003 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-04 13:37:51,003 | INFO | INGESTION | Raw dataset already exists: 201410-62-calidad-aire-diario-csv
+2026-03-04 13:37:51,008 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-04 13:37:51,009 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-04 13:37:51,013 | INFO | TRANSFORMATION | Detected daily dataset: 201410-62-calidad-aire-diario-csv.csv
+2026-03-04 13:37:51,027 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-04 13:37:51,142 | INFO | TRANSFORMATION | Generated 24868 daily rows
+2026-03-04 13:37:51,149 | INFO | TRANSFORMATION | Saved daily processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_daily.parquet
+2026-03-04 13:37:51,151 | INFO | TRANSFORMATION | Detected hourly dataset: air_quality.csv
+2026-03-04 13:37:51,178 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-04 13:37:51,181 | INFO | TRANSFORMATION | Saved hourly processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_hourly.parquet
+2026-03-04 13:37:51,240 | INFO | TRAFFIC_XML | Parsed traffic XML rows: 6077 | datetime: 2026-03-04 09:50:04
+2026-03-04 13:37:51,269 | INFO | TRAFFIC_XML | Saved traffic history: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\traffic_history.parquet | rows: 9718
+2026-03-04 13:37:51,301 | INFO | ANALYTICS | DAILY rows: 24868 | unique dates: 365
+2026-03-04 13:37:51,338 | INFO | ANALYTICS | Hourly columns: ['station_id', 'pollutant_code', 'datetime', 'value', 'is_valid']
+2026-03-04 13:37:51,343 | INFO | ANALYTICS | HOURLY rows: 3024 | unique datetimes: 24
+2026-03-04 13:37:51,378 | INFO | ANALYTICS | TRAFFIC marts rows: 9718 | locations: 4860
+2026-03-04 13:37:51,383 | INFO | CROSS | AQ columns: ['station_id', 'magnitud', 'datetime', 'value', 'is_valid']
+2026-03-04 13:37:51,383 | INFO | CROSS | TR columns: ['datetime', 'location_id', 'description', 'access_id', 'intensity', 'occupancy', 'load', 'service_level', 'intensity_saturated', 'error', 'subarea', 'x', 'y', 'hour']
+2026-03-04 13:37:51,402 | INFO | CROSS | Cross dataset saved: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\analytics\cross_air_vs_traffic_hourly.parquet | rows: 264
+2026-03-04 13:41:34,743 | INFO | ANALYTICS | TRAFFIC rows: 6077 | locations: 4859
+2026-03-04 13:41:34,749 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-04 13:41:34,749 | INFO | INGESTION | Raw dataset already exists: 201410-62-calidad-aire-diario-csv
+2026-03-04 13:41:34,754 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-04 13:41:34,755 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-04 13:41:34,759 | INFO | TRANSFORMATION | Detected daily dataset: 201410-62-calidad-aire-diario-csv.csv
+2026-03-04 13:41:34,774 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-04 13:41:34,895 | INFO | TRANSFORMATION | Generated 24868 daily rows
+2026-03-04 13:41:34,902 | INFO | TRANSFORMATION | Saved daily processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_daily.parquet
+2026-03-04 13:41:34,904 | INFO | TRANSFORMATION | Detected hourly dataset: air_quality.csv
+2026-03-04 13:41:34,935 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-04 13:41:34,938 | INFO | TRANSFORMATION | Saved hourly processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_hourly.parquet
+2026-03-04 13:41:34,997 | INFO | TRAFFIC_XML | Parsed traffic XML rows: 6077 | datetime: 2026-03-04 09:50:04
+2026-03-04 13:41:35,033 | INFO | TRAFFIC_XML | Saved traffic history: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\traffic_history.parquet | rows: 9718
+2026-03-04 13:41:35,065 | INFO | ANALYTICS | DAILY rows: 24868 | unique dates: 365
+2026-03-04 13:41:35,100 | INFO | ANALYTICS | Hourly columns: ['station_id', 'pollutant_code', 'datetime', 'value', 'is_valid']
+2026-03-04 13:41:35,105 | INFO | ANALYTICS | HOURLY rows: 3024 | unique datetimes: 24
+2026-03-04 13:41:35,143 | INFO | ANALYTICS | TRAFFIC marts rows: 9718 | locations: 4860
+2026-03-04 13:41:35,148 | INFO | CROSS | AQ columns: ['station_id', 'magnitud', 'datetime', 'value', 'is_valid']
+2026-03-04 13:41:35,148 | INFO | CROSS | TR columns: ['datetime', 'location_id', 'description', 'access_id', 'intensity', 'occupancy', 'load', 'service_level', 'intensity_saturated', 'error', 'subarea', 'x', 'y', 'hour']
+2026-03-04 13:41:35,173 | INFO | CROSS | Cross dataset saved: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\analytics\cross_air_vs_traffic_hourly.parquet | rows: 264
+2026-03-04 13:45:07,272 | INFO | ANALYTICS | TRAFFIC rows: 6077 | locations: 4859
+2026-03-04 13:45:07,278 | INFO | INGESTION | Raw dataset already exists: air_quality.csv
+2026-03-04 13:45:07,279 | INFO | INGESTION | Raw dataset already exists: 201410-62-calidad-aire-diario-csv
+2026-03-04 13:45:07,283 | INFO | VALIDATION | Validating 201410-62-calidad-aire-diario-csv.csv with 818 rows
+2026-03-04 13:45:07,284 | INFO | VALIDATION | Validating air_quality.csv with 126 rows
+2026-03-04 13:45:07,288 | INFO | TRANSFORMATION | Detected daily dataset: 201410-62-calidad-aire-diario-csv.csv
+2026-03-04 13:45:07,303 | INFO | TRANSFORMATION | Loaded 818 rows from daily air quality CSV
+2026-03-04 13:45:07,419 | INFO | TRANSFORMATION | Generated 24868 daily rows
+2026-03-04 13:45:07,427 | INFO | TRANSFORMATION | Saved daily processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_daily.parquet
+2026-03-04 13:45:07,430 | INFO | TRANSFORMATION | Detected hourly dataset: air_quality.csv
+2026-03-04 13:45:07,457 | INFO | TRANSFORMATION | Generated 3024 hourly rows
+2026-03-04 13:45:07,459 | INFO | TRANSFORMATION | Saved hourly processed: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\air_quality_hourly.parquet
+2026-03-04 13:45:07,515 | INFO | TRAFFIC_XML | Parsed traffic XML rows: 6077 | datetime: 2026-03-04 09:50:04
+2026-03-04 13:45:07,544 | INFO | TRAFFIC_XML | Saved traffic history: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\processed\traffic_history.parquet | rows: 9718
+2026-03-04 13:45:07,574 | INFO | ANALYTICS | DAILY rows: 24868 | unique dates: 365
+2026-03-04 13:45:07,608 | INFO | ANALYTICS | Hourly columns: ['station_id', 'pollutant_code', 'datetime', 'value', 'is_valid']
+2026-03-04 13:45:07,612 | INFO | ANALYTICS | HOURLY rows: 3024 | unique datetimes: 24
+2026-03-04 13:45:07,651 | INFO | ANALYTICS | TRAFFIC marts rows: 9718 | locations: 4860
+2026-03-04 13:45:07,655 | INFO | CROSS | AQ columns: ['station_id', 'magnitud', 'datetime', 'value', 'is_valid']
+2026-03-04 13:45:07,655 | INFO | CROSS | TR columns: ['datetime', 'location_id', 'description', 'access_id', 'intensity', 'occupancy', 'load', 'service_level', 'intensity_saturated', 'error', 'subarea', 'x', 'y', 'hour']
+2026-03-04 13:45:07,676 | INFO | CROSS | Cross dataset saved: E:\ProyectosVictor\madrid-smartcity-data-pipeline\data\analytics\cross_air_vs_traffic_hourly.parquet | rows: 264
