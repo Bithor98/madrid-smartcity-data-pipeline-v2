@@ -112,6 +112,30 @@ def run_build_marts():
         )
     else:
         logger.warning("Hourly processed file not found, skipping hourly marts")
+        
+    traffic_hist_path = PROCESSED_DIR / "traffic_history.parquet"
+    if traffic_hist_path.exists():
+        dft = pd.read_parquet(traffic_hist_path)
+
+        dim_location = (
+            dft[["location_id", "description", "x", "y", "subarea"]]
+            .drop_duplicates()
+            .reset_index(drop=True)
+        )
+
+        fact_traffic = (
+            dft.groupby(["hour", "location_id"], as_index=False)
+            .agg(
+                intensity_avg=("intensity", "mean"),
+                occupancy_avg=("occupancy", "mean"),
+                load_avg=("load", "mean"),
+            )
+        )
+
+        dim_location.to_parquet(ANALYTICS_DIR / "traffic_dim_location.parquet", index=False)
+        fact_traffic.to_parquet(ANALYTICS_DIR / "traffic_fact_hourly.parquet", index=False)
+
+        logger.info(f"TRAFFIC marts rows: {len(fact_traffic)} | locations: {dim_location['location_id'].nunique()}")
 
 
 if __name__ == "__main__":

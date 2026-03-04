@@ -66,8 +66,22 @@ def run_traffic_transformation():
 
     df.drop_duplicates(subset=["datetime", "location_id"], inplace=True)
 
+    out_path = PROCESSED_DIR / "traffic_history.parquet"
+
+    # append histórico
+    if out_path.exists():
+        old = pd.read_parquet(out_path)
+        df = pd.concat([old, df], ignore_index=True)
+
+    # limpieza + features
+    df["datetime"] = pd.to_datetime(df["datetime"], errors="coerce")
+    df = df.dropna(subset=["datetime"])
+    df["hour"] = df["datetime"].dt.floor("h")
+
+    df.drop_duplicates(subset=["datetime", "location_id"], inplace=True)
+
     df.to_parquet(out_path, index=False)
-    df["hour"] = pd.to_datetime(df["datetime"]).dt.floor("H")
+    logger.info(f"Saved traffic history: {out_path} | rows: {len(df)}")
 
 if __name__ == "__main__":
     run_traffic_transformation()
