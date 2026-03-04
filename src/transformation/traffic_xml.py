@@ -58,15 +58,16 @@ def run_traffic_transformation():
     df = parse_traffic_xml(xml_path)
     out_path = PROCESSED_DIR / "traffic_history.parquet"
 
+    out_path = PROCESSED_DIR / "traffic_history.parquet"
+
     if out_path.exists():
         old = pd.read_parquet(out_path)
         df = pd.concat([old, df], ignore_index=True)
 
-    df.drop_duplicates(subset=["datetime","location_id"], inplace=True)
+    df.drop_duplicates(subset=["datetime", "location_id"], inplace=True)
 
     df.to_parquet(out_path, index=False)
-
-    logger.info(f"Saved traffic processed: {out_path}")
+    df["hour"] = pd.to_datetime(df["datetime"]).dt.floor("H")
 
 if __name__ == "__main__":
     run_traffic_transformation()
