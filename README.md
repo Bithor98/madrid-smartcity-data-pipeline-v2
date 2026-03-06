@@ -1,11 +1,22 @@
+
+
 # 🚀 Smart City Data Pipeline — Tráfico y Calidad del Aire en Madrid
 
-Proyecto de **Data Engineering** que implementa un pipeline completo en Python para **ingestar, procesar y analizar datos reales de tráfico y calidad del aire de Madrid** obtenidos desde el portal de datos abiertos del Ayuntamiento.
+Pipeline completo de **Data Engineering en Python** que ingesta, procesa y analiza datos reales de **tráfico urbano y calidad del aire de Madrid** obtenidos desde el portal de datos abiertos del Ayuntamiento.
 
-El sistema recopila datasets públicos, los valida, los transforma y los almacena en formatos optimizados para análisis, generando datasets analíticos que permiten explorar la relación entre **tráfico urbano y niveles de contaminación**.
+El sistema implementa un flujo de datos de extremo a extremo que incluye:
 
-Durante el desarrollo del proyecto se utilizó **Inteligencia Artificial como herramienta de apoyo**, principalmente para acelerar el desarrollo del pipeline, mejorar la arquitectura del código y optimizar la documentación técnica.
+- ingestión de datos desde fuentes externas
+- validación y control de calidad de datasets
+- transformación y agregación de datos
+- almacenamiento optimizado en formato Parquet
+- carga en una base de datos analítica SQLite
+- ejecución automática de consultas SQL analíticas
+- generación de datasets analíticos y reportes de calidad
 
+Este proyecto simula una **arquitectura real de ingeniería de datos**, utilizando un pipeline modular inspirado en los sistemas utilizados en entornos profesionales de datos.
+
+Durante el desarrollo se utilizó **Inteligencia Artificial como herramienta de apoyo**, principalmente para acelerar el desarrollo del pipeline, mejorar la arquitectura del código y optimizar la documentación técnica.
 ---
 
 # 🎯 Objetivo del Proyecto
@@ -50,8 +61,12 @@ ALMACENAMIENTO
 Datasets guardados en formato Parquet
 │
 ▼
-ANALÍTICA
-Generación de dataset combinado tráfico + contaminación
+CARGA A BASE DE DATOS
+Carga automática en base de datos SQLite
+│
+▼
+ANÁLISIS SQL
+Consultas analíticas automáticas sobre los datasets
 │
 ▼
 MONITORIZACIÓN
@@ -71,7 +86,6 @@ A[🌍 Fuentes de Datos] --> B[🚗 Datos de Tráfico XML]
 A --> C[🌫 Datos de Calidad del Aire CSV]
 
 B --> D[📥 Ingestión]
-
 C --> D
 
 D --> E[✔ Validación]
@@ -80,13 +94,14 @@ E --> F[🔧 Transformación]
 
 F --> G[🗄 Almacenamiento Parquet]
 
-G --> H[📊 Dataset Analítico]
+G --> H[🗃 Base de Datos SQLite]
 
-H --> I[📈 Análisis y Visualización]
+H --> I[📊 Consultas SQL]
 
-H --> J[🛠 Monitorización y Reporte de Calidad]
+I --> J[📈 Datasets Analíticos]
+
+J --> K[🛠 Monitorización y Reporte de Calidad]
 ```
-
 
 ---
 
@@ -181,6 +196,53 @@ cross_air_vs_traffic_hourly.parquet
 ```
 
 Este dataset combina información de tráfico y contaminación por hora para facilitar análisis posteriores.
+
+---
+
+# 🗄 Base de Datos Analítica (SQLite)
+
+Tras la fase de transformación, los datasets procesados se cargan automáticamente en una base de datos analítica **SQLite**.
+
+Ubicación:
+
+```
+outputs/smartcity.db
+```
+La base de datos contiene las siguientes tablas:
+
+- `air_quality_hourly`
+- `air_quality_daily`
+- `traffic_history`
+
+Esto permite realizar consultas analíticas directamente utilizando SQL.
+
+Ejemplo de consulta:
+
+```sql
+SELECT station_id, AVG(value) AS avg_pollution
+FROM air_quality_hourly
+GROUP BY station_id
+ORDER BY avg_pollution DESC;
+```
+
+---
+
+# 5️⃣ Mejorar sección de tecnologías
+Reemplaza tu sección por esta:
+
+```markdown
+# 🧰 Tecnologías Utilizadas
+
+- Python
+- Pandas
+- SQLite
+- Parquet
+- Requests
+- XML Parsing
+- Matplotlib
+- Arquitectura modular de pipelines
+- Monitorización automática de calidad de datos
+- Inteligencia Artificial como asistente de desarrollo
 
 ---
 
