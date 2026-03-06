@@ -6,6 +6,8 @@ from src.transformation.traffic_xml import run_traffic_transformation
 from src.analytics.cross_insights import run_cross_insights
 from src.monitoring.data_quality_report import main as run_data_quality_report
 from src.monitoring.pipeline_summary import summarize as run_pipeline_summary
+from src.loading.load_to_sqlite import build_sqlite_database
+from src.loading.run_queries import run_queries
 
 if __name__ == "__main__":
     ingest()
@@ -16,3 +18,5 @@ if __name__ == "__main__":
     run_cross_insights()
     run_data_quality_report()
     run_pipeline_summary()
+    build_sqlite_database()
+    run_queries()
