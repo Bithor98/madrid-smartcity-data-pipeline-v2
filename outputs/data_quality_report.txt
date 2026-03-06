@@ -1,0 +1,91 @@
+SMART CITY DATA PIPELINE - DATA QUALITY REPORT
+
+================================================
+
+
+TRAFFIC HISTORY
+---------------
+
+rows: 9718
+columns: 14
+duplicate_rows: 0
+
+null_percentage_by_column:
+  - x: 100.00%
+  - y: 100.00%
+  - access_id: 11.05%
+  - intensity_saturated: 6.38%
+  - subarea: 6.38%
+  - description: 0.23%
+  - error: 0.23%
+  - intensity: 0.00%
+  - datetime: 0.00%
+  - location_id: 0.00%
+  - occupancy: 0.00%
+  - service_level: 0.00%
+  - load: 0.00%
+  - hour: 0.00%
+
+datetime_min: 2026-03-04 09:50:04
+datetime_max: 2026-03-04 13:30:04
+
+hour_min: 2026-03-04 09:00:00
+hour_max: 2026-03-04 13:00:00
+
+
+AIR QUALITY HOURLY
+------------------
+
+rows: 3024
+columns: 5
+duplicate_rows: 0
+
+null_percentage_by_column:
+  - station_id: 0.00%
+  - magnitud: 0.00%
+  - datetime: 0.00%
+  - value: 0.00%
+  - is_valid: 0.00%
+
+datetime_min: 2026-03-02 00:00:00
+datetime_max: 2026-03-02 23:00:00
+
+
+AIR QUALITY DAILY
+-----------------
+
+rows: 24868
+columns: 5
+duplicate_rows: 0
+
+null_percentage_by_column:
+  - station_id: 0.00%
+  - pollutant_code: 0.00%
+  - date: 0.00%
+  - value: 0.00%
+  - is_valid: 0.00%
+
+
+CROSS AIR VS TRAFFIC HOURLY
+---------------------------
+
+rows: 264
+columns: 9
+duplicate_rows: 0
+
+null_percentage_by_column:
+  - traffic_points: 100.00%
+  - traffic_occupancy_avg: 100.00%
+  - traffic_load_avg: 100.00%
+  - traffic_intensity_avg: 100.00%
+  - hour: 0.00%
+  - stations: 0.00%
+  - pollution_valid_rate: 0.00%
+  - pollution_value_avg: 0.00%
+  - pollutant_code: 0.00%
+
+hour_min: 2026-03-02 00:00:00
+hour_max: 2026-03-02 23:00:00
+
+
+traffic_coverage_in_cross_dataset: 0.00%
