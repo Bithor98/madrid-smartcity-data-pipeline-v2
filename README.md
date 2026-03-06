@@ -321,8 +321,37 @@ Este tipo de problema es **muy común en pipelines de datos reales**, donde dist
 
 ---
 
+## 📊 Resultados del Análisis
+
+A partir de los datasets generados por el pipeline se realizaron algunos análisis exploratorios para observar posibles relaciones entre tráfico urbano y contaminación del aire.
+
+### Intensidad de tráfico por hora
+
+El dataset de tráfico permite observar la evolución de la intensidad del tráfico a lo largo del día a partir de sensores urbanos distribuidos por la ciudad.
+
+### Niveles de contaminación
+
+Los datos de calidad del aire muestran mediciones horarias de diferentes contaminantes registradas por estaciones de monitorización.
+
+### Observaciones
+
+Durante el análisis se detectó una **desalineación temporal entre los datasets**:
+
+* Datos de calidad del aire → 2026-03-02
+* Datos de tráfico → 2026-03-04
+
+Esto provoca que el dataset cruzado contenga valores de tráfico nulos.
+
+Este tipo de problema es **muy común en pipelines de datos reales**, donde diferentes fuentes no siempre están sincronizadas temporalmente.
+
+La detección de este problema se realizó utilizando herramientas de **monitorización de calidad de datos integradas en el pipeline**.
+
+
+---
+
 # 👨‍💻 Autor
 
 **Víctor Sánchez González**
 
 Proyecto desarrollado como parte de un proceso de aprendizaje en **Data Engineering**, enfocado en construir pipelines de datos similares a los utilizados en entornos profesionales.
+
